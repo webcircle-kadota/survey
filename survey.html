@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h2 {
+      color: #06C755;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .intro {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    label.question {
+      font-weight: bold;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 10px;
+      color: #222;
+    }
+    .required { color: #e00; margin-left: 4px; }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+    .options label:hover { background: #f0faf4; }
+    textarea, input[type="email"], input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; }
+    .conditional { display: none; margin-top: 12px; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #06C755;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:disabled { background: #aaa; }
+    #msg {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #06C755;
+      font-weight: bold;
+    }
+    .progress {
+      font-size: 12px;
+      color: #999;
+      text-align: right;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📝 アンケート</h2>
+<p class="intro">
+  くんにちは！しみけん性活倶楽部(仮)です😊✨<br>
+  皆さんが興味を持っていること、望んでいることを教えてください！<br>
+  無理せず答えられるところだけでOKです🙏
+</p>
+
+<!-- Q1: 年齢層 -->
+<div class="card">
+  <label class="question">① 年齢層<span class="required">*</span></label>
+  <div class="options" id="age">
+    <label><input type="radio" name="age" value="20代"> 20代</label>
+    <label><input type="radio" name="age" value="30代"> 30代</label>
+    <label><input type="radio" name="age" value="40代"> 40代</label>
+    <label><input type="radio" name="age" value="50代〜"> 50代〜</label>
+  </div>
+</div>
+
+<!-- Q2: 性別 -->
+<div class="card">
+  <label class="question">② 性別<span class="required">*</span></label>
+  <div class="options">
+    <label><input type="radio" name="gender" value="男性"> 男性</label>
+    <label><input type="radio" name="gender" value="女性"> 女性</label>
+    <label><input type="radio" name="gender" value="ノンバイナリー"> ノンバイナリー</label>
+    <label><input type="radio" name="gender" value="その他" id="genderOtherRadio"> その他</label>
+  </div>
+  <div class="conditional" id="genderOtherBox">
+    <input type="text" id="genderOther" placeholder="自由にお書きください">
+  </div>
+</div>
+
+<!-- Q3: 悩み -->
+<div class="card">
+  <label class="question">③ 今、最も悩んでいることは？</label>
+  <textarea id="concern" placeholder="自由にお書きください"></textarea>
+</div>
+
+<!-- Q4: 深刻さ -->
+<div class="card">
+  <label class="question">④ その悩みはどれくらい深刻ですか？</label>
+  <div class="options">
+    <label><input type="radio" name="severity" value="かなり深刻"> かなり深刻</label>
+    <label><input type="radio" name="severity" value="まあまあ困っている"> まあまあ困っている</label>
+    <label><input type="radio" name="severity" value="少し気になる程度"> 少し気になる程度</label>
+  </div>
+</div>
+
+<!-- Q5: 理想 -->
+<div class="card">
+  <label class="question">⑤ その悩みが解決したら、どうなっていたいですか？</label>
+  <textarea id="ideal" placeholder="自由にお書きください"></textarea>
+</div>
+
+<!-- Q6: 理想の状態 -->
+<div class="card">
+  <label class="question">⑥ 理想の状態に最も近いものは？</label>
+  <div class="options">
+    <label><input type="radio" name="idealState" value="お金"> 💰 お金</label>
+    <label><input type="radio" name="idealState" value="健康"> 💪 健康</label>
+    <label><input type="radio" name="idealState" value="人間関係"> 👥 人間関係</label>
+    <label><input type="radio" name="idealState" value="自信"> ✨ 自信</label>
+    <label><input type="radio" name="idealState" value="時間の余裕"> ⏰ 時間の余裕</label>
+  </div>
+</div>
+
+<!-- Q7: 試したことがあるか -->
+<div class="card">
+  <label class="question">⑦ これまでに試したことはありますか？</label>
+  <div class="options">
+    <label><input type="radio" name="tried" value="ある" id="triedYes"> ある</label>
+    <label><input type="radio" name="tried" value="ない"> ない</label>
+  </div>
+  <div class="conditional" id="triedBox">
+    <label class="question" style="margin-top:12px; font-weight:normal; color:#555;">何を試しましたか？</label>
+    <textarea id="triedWhat" placeholder="自由にお書きください"></textarea>
+    <label class="question" style="margin-top:12px; font-weight:normal; color:#555;">なぜ満足できませんでしたか？</label>
+    <textarea id="triedWhy" placeholder="自由にお書きください"></textarea>
+  </div>
+</div>
+
+<!-- Q8: 重視するもの -->
+<div class="card">
+  <label class="question">⑧ 商品を選ぶときに最も重視するものは？</label>
+  <div class="options">
+    <label><input type="radio" name="priority" value="価格"> 価格</label>
+    <label><input type="radio" name="priority" value="実績"> 実績</label>
+    <label><input type="radio" name="priority" value="信頼性"> 信頼性</label>
+    <label><input type="radio" name="priority" value="手軽さ"> 手軽さ</label>
+    <label><input type="radio" name="priority" value="即効性"> 即効性</label>
+  </div>
+</div>
+
+<!-- Q9: 今すぐ欲しい条件 -->
+<div class="card">
+  <label class="question">⑨ どんな条件なら「今すぐ欲しい」と思いますか？</label>
+  <textarea id="condition" placeholder="自由にお書きください"></textarea>
+</div>
+
+<!-- Q10: 予算 -->
+<div class="card">
+  <label class="question">⑩ この悩みが解決するなら、いくらまで払えますか？</label>
+  <div class="options">
+    <label><input type="radio" name="budget" value="〜1万円"> 〜1万円</label>
+    <label><input type="radio" name="budget" value="1〜3万円"> 1〜3万円</label>
+    <label><input type="radio" name="budget" value="3〜10万円"> 3〜10万円</label>
+    <label><input type="radio" name="budget" value="10万円以上"> 10万円以上</label>
+  </div>
+</div>
+
+<!-- Q11: メールアドレス -->
+<div class="card">
+  <label class="question">⑪ メールアドレス（任意）</label>
+  <p style="font-size:12px; color:#888; margin-bottom:8px;">特典配布や親密な情報のお届けに使用します</p>
+  <input type="email" id="email" placeholder="example@email.com">
+</div>
+
+<button id="submitBtn" onclick="submitSurvey()">回答を送信する 🎉</button>
+<div id="msg"></div>
+
+<script>
+  let userId = '';
+  let displayName = '';
+  let liffReady = false; // ← LIFF準備完了フラグ
+
+  // 性別「その他」の条件表示
+  document.querySelectorAll('input[name="gender"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('genderOtherBox').style.display =
+        r.value === 'その他' && r.checked ? 'block' : 'none';
+    });
+  });
+
+  // 「試したことある」の条件表示
+  document.querySelectorAll('input[name="tried"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('triedBox').style.display =
+        r.value === 'ある' && r.checked ? 'block' : 'none';
+    });
+  });
+
+  async function initLiff() {
+    try {
+      await liff.init({ liffId: '2009820835-NoGIdz10' });
+
+      if (!liff.isLoggedIn()) {
+        liff.login();
+        return;
+      }
+
+      const profile = await liff.getProfile();
+      userId = profile.userId;
+      displayName = profile.displayName;
+      liffReady = true;
+      console.log('LIFF初期化成功:', userId, displayName);
+
+    } catch(err) {
+      console.error('LIFF初期化エラー:', err);
+      // エラーでもフォームは使えるようにする
+      liffReady = true;
+    }
+  }
+
+  async function submitSurvey() {
+    const age = document.querySelector('input[name="age"]:checked')?.value || '';
+    const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+    const genderOther = document.getElementById('genderOther').value;
+
+    if (!age || !gender) {
+      alert('年齢層と性別は必須です！');
+      return;
+    }
+
+    // LIFFがまだ準備中なら少し待つ
+    if (!liffReady) {
+      alert('読み込み中です。少し待ってから再度お試しください。');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+
+    const payload = {
+      action: 'survey',
+      userId: userId || 'unknown_' + Date.now(),
+      displayName: displayName || '不明',
+      age,
+      gender: gender === 'その他' ? `その他: ${genderOther}` : gender,
+      concern:    document.getElementById('concern').value,
+      severity:   document.querySelector('input[name="severity"]:checked')?.value || '',
+      ideal:      document.getElementById('ideal').value,
+      idealState: document.querySelector('input[name="idealState"]:checked')?.value || '',
+      tried:      document.querySelector('input[name="tried"]:checked')?.value || '',
+      triedWhat:  document.getElementById('triedWhat').value,
+      triedWhy:   document.getElementById('triedWhy').value,
+      priority:   document.querySelector('input[name="priority"]:checked')?.value || '',
+      condition:  document.getElementById('condition').value,
+      budget:     document.querySelector('input[name="budget"]:checked')?.value || '',
+      email:      document.getElementById('email').value,
+    };
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycbz1QGEoAEQiVx7iOxQG-HiF1qz2AW0GRo8TG4pm-2GH0FK2ZJPNVi4QmqjbPu-EDRON/exec', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+
+      document.getElementById('msg').textContent =
+        '✅ 回答ありがとうございます！しみけんが確認します😊';
+      btn.textContent = '送信完了！';
+
+      if (liff.isInClient()) {
+        setTimeout(() => liff.closeWindow(), 3000);
+      }
+
+    } catch(err) {
+      btn.disabled = false;
+      btn.textContent = '回答を送信する 🎉';
+      document.getElementById('msg').textContent = '❌ エラーが発生しました。もう一度お試しください。';
+      console.error(err);
+    }
+  }
+
+  // ページ読み込み時にLIFF初期化
+  initLiff();
+</script>
+
+</body>
+</html>
